@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8080
+    depends_on:
+      - api
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    command: npm run dev
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - PYTHON_ENGINE_URL=http://python-engine:8000
+      - DB_PATH=/data/ess.db
+      - STORAGE_PATH=/storage
+    depends_on:
+      - python-engine
+    volumes:
+      - ./storage:/storage
+      - ./data:/data
+
+  python-engine:
+    build:
+      context: ./python-engine
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - STORAGE_PATH=/storage
+    volumes:
+      - ./python-engine:/app
+      - ./storage:/storage

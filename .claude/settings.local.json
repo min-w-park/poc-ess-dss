@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --typescript --tailwind --app --no-src-dir --import-alias \"@/*\" --use-npm)",
+      "Bash(chmod:*)",
+      "Bash(docker:*)",
+      "Bash(docker-compose:*)",
+      "Bash(go mod download:*)",
+      "Bash(go mod tidy:*)",
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "Bash(/Users/minwook/work/energy/ess-dss/test-api.sh:*)",
+      "WebSearch"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

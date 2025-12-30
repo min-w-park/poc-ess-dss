@@ -84,6 +84,7 @@ export default function UploadForm({ onSubmit, isLoading }: UploadFormProps) {
             type="file"
             accept=".csv"
             onChange={handleFileChange}
+            data-testid="csv-upload-input"
             className="block w-full text-xl text-gray-900 font-medium
               file:mr-6 file:py-4 file:px-8
               file:rounded-xl file:border-3
@@ -298,6 +299,7 @@ export default function UploadForm({ onSubmit, isLoading }: UploadFormProps) {
         <button
           type="submit"
           disabled={isLoading}
+          data-testid="run-analysis-button"
           className="relative w-full text-2xl py-6 px-8 font-bold text-white bg-gradient-to-r from-sky-600 via-emerald-600 to-sky-600 bg-size-200 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 border-none overflow-hidden group"
           style={{ backgroundSize: '200% auto' }}
           aria-busy={isLoading}

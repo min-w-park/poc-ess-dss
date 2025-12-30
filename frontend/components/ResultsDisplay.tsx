@@ -29,7 +29,7 @@ export default function ResultsDisplay({ result }: ResultsDisplayProps) {
   }));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-testid="analysis-results">
       {/* COMPACT RESULTS HEADER */}
       <div className="card-glass text-center py-6 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-emerald-400/10 via-sky-400/10 to-violet-400/10"></div>

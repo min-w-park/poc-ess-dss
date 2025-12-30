@@ -54,6 +54,24 @@ pip install -r requirements.txt
 python main.py
 ```
 
+## UI Demo
+
+![ESS-DSS UI demo](docs/demo-ui.gif)
+
+To (re)record the demo using the real UI flow:
+
+1. Start the stack (frontend must be reachable at `http://localhost:3000`).
+2. In another terminal:
+
+```bash
+cd frontend
+npm install
+npx playwright install
+npm run demo:record
+```
+
+The script uploads `storage/sample_load_data.csv`, runs analysis, and writes `docs/demo-ui.gif` (and `docs/demo-ui.webm`).
+
 ## Features
 
 ### Core Functionality
@@ -86,6 +104,29 @@ python main.py
 6. **Contract Risk Assessment**:
    - Discharge duration tracking
    - Contract compliance scoring
+
+## Demo Video
+
+<video src="docs/demo-ui.webm" controls muted playsinline></video>
+
+Generate the demo video with Playwright (records a short run using `storage/sample_load_data.csv`):
+
+```bash
+# Terminal 1: start services (API + engine)
+docker-compose up --build
+
+# Terminal 2: start the frontend
+cd frontend
+npm install
+npx playwright install
+npm run dev
+
+# Terminal 3: record the demo
+cd frontend
+npm run demo:record
+```
+
+The recording is saved as `docs/demo-ui.webm`.
 
 ## API Endpoints
 

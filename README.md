@@ -105,29 +105,6 @@ The script uploads `storage/sample_load_data.csv`, runs analysis, and writes `do
    - Discharge duration tracking
    - Contract compliance scoring
 
-## Demo Video
-
-<video src="docs/demo-ui.webm" controls muted playsinline></video>
-
-Generate the demo video with Playwright (records a short run using `storage/sample_load_data.csv`):
-
-```bash
-# Terminal 1: start services (API + engine)
-docker-compose up --build
-
-# Terminal 2: start the frontend
-cd frontend
-npm install
-npx playwright install
-npm run dev
-
-# Terminal 3: record the demo
-cd frontend
-npm run demo:record
-```
-
-The recording is saved as `docs/demo-ui.webm`.
-
 ## API Endpoints
 
 ### Backend API (Port 8080)
